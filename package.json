@@ -9,7 +9,7 @@
   "scripts": {
     "preview": "node tests/serve.mjs",
     "test": "node scripts/run-fixed-tests.mjs",
-    "test:tools": "node --test tests/tools.test.mjs tests/reproduction-input.test.mjs",
+    "test:tools": "node --test tests/tools.test.mjs tests/reproduction-input.test.mjs tests/lookup-path.test.mjs",
     "test:citations": "node scripts/verify-citations.mjs && node --test tests/citations.test.mjs",
     "reproduce": "node scripts/reproduce.mjs",
     "figures": "node scripts/capture-paper-figures.mjs"

@@ -9,6 +9,14 @@
 
 Start with a wavelength of 550 nm and slits 5,000 nm apart. Compare the ideal order spacing with the peaks under a diffraction envelope.
 
+**[Teach the missing order](https://yuxuan6426.github.io/phy-sim-llm/?lang=en#light)**　Keep a = 1 μm. Turn off finite width to find the fifth order on the right, then switch it back on. Try separations of 4, 5 and 6 μm. When η = mλ/d coincides with the first envelope zero η = λ/a, the first missing order is m = d/a.
+
+[Export 1,901 samples](https://yuxuan6426.github.io/phy-sim-llm/?lang=en#measure) to compare the ideal interference factor, envelope and combined intensity. The full simulation is the original offline `index.html` from this repository, version 0.9.1. This teaching comparison is separate from the [three experimental trials](research/README.md). No model account is needed.
+
+If you reuse the lesson or software, cite the paper and the version or commit you used from [the original repository](https://gitee.com/hnnuxuan/phy-sim-llm).
+
+> 缪雨轩, 张颖, 邸文奇, 丁婉梦, 杨程祥. 基于LLM的大学物理可视化仿真平台开发[J]. 物理通报, 2026(8): 31–36.
+
 ## Ask an agent
 
 > Use a checkout of https://github.com/yuxuan6426/phy-sim-llm. For a new clone use a permanent `D:/Projects/phy-sim-llm` or `~/Projects/phy-sim-llm`. Read AGENTS.md, preserve local changes and run `node scripts/reuse.mjs show fringes` at the root. Compute the ideal spacing, central intensity and actual second peak. State the units. Cite the command and source lines. Identify anything unverified. Keep original records intact. Work offline, cite the paper and the actual commit, and leave model calls disabled.

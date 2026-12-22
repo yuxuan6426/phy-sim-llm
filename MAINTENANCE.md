@@ -26,4 +26,4 @@ Agent 检索入口见 [AGENTS.md](AGENTS.md) 和 [llms.txt](llms.txt)。更新�
 
 在带 Git 历史的工作副本里运行 `node scripts/check-files.mjs`，核对当前跟踪文件的长度、摘要和课堂版本。新增文件先逐项检查并加入索引。确认工作树内容就是要交付的材料后，运行 `node scripts/check-files.mjs --write` 生成清单，再不带参数复查。脚本不更新课堂程序的固定摘要。课堂程序变更须先单独验收版本和部署记录。
 
-[复用页](https://yuxuan6426.github.io/phy-sim-llm/) 使用 `site/` 中的静态文件。根目录的 `index.html` 继续供独立域名和离线课堂使用。调整示例公式后，把曲线与课堂 API `PhySim.intensityAtEta` 对照，检查默认波长和参数端点。离线索引的维护入口见 [AGENTS.md](AGENTS.md)。
+[双缝课堂](https://yuxuan6426.github.io/phy-sim-llm/) 从独立的 [gh-pages 分支](https://github.com/yuxuan6426/phy-sim-llm/tree/gh-pages) 根目录发布。将该分支的 `classroom/index.html` 与课堂原件逐字节对照，保留许可与引文。交互讲解和数据导出只在发布分支维护。根目录的 `index.html` 继续供独立域名和离线课堂使用。调整示例公式后，把曲线与课堂 API `PhySim.intensityAtEta` 对照，检查默认波长和参数端点。离线索引的维护入口见 [AGENTS.md](AGENTS.md)。

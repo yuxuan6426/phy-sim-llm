@@ -21,6 +21,10 @@
 
 波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。
 
+**[上课前试一遍缺级实验](https://yuxuan6426.github.io/phy-sim-llm/#light)**　固定缝宽 a = 1 μm。先关闭「计入缝宽」，找到右侧第五级，再打开衍射包络。把缝距依次设为 4、5、6 μm，让学生解释第一个缺级为什么也在变。单色远场近似下，干涉级次 η = mλ/d 和包络首零点 η = λ/a 重合时，m = d/a。
+
+在[读数区](https://yuxuan6426.github.io/phy-sim-llm/#measure)下载 1,901 点 CSV，分别比较理想级次、单缝包络与合成光强。完整仿真仍是本仓库 `index.html` 的原始字节，离线课堂无需安装依赖。页面上的对照图用于讲解，研究复现记录保留在 [research](research/README.md)。
+
 ## 交给 AI 助手
 
 > 使用 https://github.com/yuxuan6426/phy-sim-llm 的本地副本。首次克隆可放到固定目录 `D:/Projects/phy-sim-llm` 或 `~/Projects/phy-sim-llm`。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `node scripts/reuse.mjs show fringes`。算出理想亮纹间隔，核对中央光强和二级实际峰位，标明单位。附上命令、源文件和行号，标明未核实项。保留研究原件，仅读取本地资料。引用论文和实际提交，不发起模型请求。

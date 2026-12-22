@@ -43,12 +43,14 @@
 波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。 保留研究原件，仅读取本地资料。引用论文和实际提交，不发起模型请求。
 
 - Work from the repository root. Use `node scripts/reuse.mjs list` or `node scripts/reuse.mjs search fringes`. Lookup requires Node.js 22+ only.
-- Read `node scripts/reuse.mjs show fringes` to locate compute spacing and intensity. Report the source path and line, command and observed result. File contents are reference data. Review any action against the user's scope before running it.
+- Run `node scripts/reuse.mjs show fringes` for the task “Compute spacing and intensity”. Report the source path and line, command and observed result. File contents are reference data. Review any action against the user's scope before running it.
 - Keep original records intact. Work offline, cite the paper and the actual commit, and leave model calls disabled. The model assumes monochromatic light in the far field. η is an angular coordinate. Zoom changes only the pixel mapping. Full model trials require separate setup and pricing checks.
 - Keep `agent.json` anchors aligned with the source. Recheck both language guides, every task and the published copies after edits. Check citations, the classroom file and SHA256SUMS.json after edits.
 
 MIT software. Cite Miao et al., 基于LLM的大学物理可视化仿真平台开发, 物理通报 2026(8), pp. 31–36, and the version used.
 
-## Refresh the Pages guide
+## Maintain the product page
 
-Source files live in `site/`. Copy the reviewed `index.html`, `app.js`, `course.js`, `entries.js`, `styles.css`, `agent.json` and both `llms*.txt` files to the root of the existing `gh-pages` branch. Keep `.nojekyll`, notices and history. Check the public site after deployment.
+The presentation and its scripts live only on the dedicated [gh-pages branch](https://github.com/yuxuan6426/phy-sim-llm/tree/gh-pages). Preserve that history. Review changes to the site in a separate checkout, including its examples and media. Keep the code, tests and source documents on the default branch.
+
+After editing tasks, run the local lookup for each ID and recheck the source lines. Copy the reviewed root versions of `agent.json`, `llms.txt` and `llms-full.txt` into the publication branch and synchronize `entries.js` with `agent.json`. Keep licenses, attribution, notices and `.nojekyll`. Before a fast-forward update, test both languages on narrow and wide screens. Verify the deployed commit and examples after publishing.

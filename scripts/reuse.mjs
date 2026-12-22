@@ -28,7 +28,8 @@ function query([op, ...args]) {
   if (op === "show" && args.length === 1) {
     const task = ids.get(args[0]);
     if (!task) throw new Usage("Unknown task ID. Run list.");
-    if (typeof task.path !== "string" || /[:\\0]/u.test(task.path) ||
+    if (typeof task.path !== "string" || task.path.includes(":") || task.path.includes(String.fromCharCode(0)) ||
+        task.path.includes("\\") ||
         task.path.split("/").some(part => !part || part === "." || part === ".."))
       throw Error("Invalid source path");
     const path = realpathSync(resolve(root, task.path));
