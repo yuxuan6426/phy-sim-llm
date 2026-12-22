@@ -3,34 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Young · Double slit · 从波长推算条纹间距</title>
-<meta name="description" content="波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。">
+<title>第五级亮纹去哪了？</title>
+<meta name="description" content="给物理课堂的双缝实验。改变缝距和波长，比较理想亮纹与有限缝宽下的光强。下载单文件仿真和带参数的数值曲线。">
 <link rel="stylesheet" href="styles.css">
 <script src="course.js" defer></script>
 <script src="entries.js" defer></script>
 <script src="app.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#find" id="skip">检索 / Search</a>
-<header><nav>
- <a class="name" id="brand">phy-sim-llm</a>
- <div class="nav"><a id="start"></a><a id="github">GitHub ↗</a>
- <button id="language" data-i18n="switch" aria-label="切换语言 / Switch language">EN</button>
- <button id="theme" data-i18n="theme" aria-label="切换配色 / Switch theme">深色</button></div>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M8 2v7m0 5v6m0 5v7M2 3v28" stroke="currentColor" stroke-width="2.4"/><path d="M13 6a8 8 0 0 1 0 12M13 16a8 8 0 0 1 0 12M19 3a16 16 0 0 1 0 19m0-10a16 16 0 0 1 0 19" stroke="var(--accent)" stroke-width="1.65"/></svg><span>Young · Lab</span></a>
+<div class="links"><a href="#light"><span lang="zh-CN" class="zh">看条纹</span><span lang="en" class="en">Fringes</span></a><a href="#measure"><span lang="zh-CN" class="zh">读数</span><span lang="en" class="en">Measure</span></a><a href="#research"><span lang="zh-CN" class="zh">研究记录</span><span lang="en" class="en">Research</span></a><a href="#find"><span lang="zh-CN" class="zh">查公式</span><span lang="en" class="en">Source</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/phy-sim-llm" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
 </nav></header>
-<main>
-<section id="intro" class="hero">
- <div><div class="kicker" id="kicker"></div>
- <h1 id="title">Young · Double slit · 从波长推算条纹间距</h1><p class="big" id="lead">波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。</p>
- <div class="actions"><a class="primary" href="#find" id="try"></a><a class="plain" id="docs"></a></div></div>
- <section class="demo" id="demo" aria-label="Example"></section>
+<main id="story">
+<section class="shell young breath" id="light">
+ <div>
+   <span class="eyebrow"><span lang="zh-CN" class="zh">大学物理课堂 · 杨氏双缝</span><span lang="en" class="en">University physics · Young’s double slit</span></span>
+   <h1><span lang="zh-CN" class="zh">第五级亮纹</span><span lang="en" class="en">Where did the fifth </span><br><span lang="zh-CN" class="zh">去哪了？</span><span lang="en" class="en">bright fringe go?</span></h1>
+   <p class="lede"><span lang="zh-CN" class="zh">把两条缝看成两条细线，中央亮纹右侧本该有第五级亮纹。换成有宽度的缝，这个位置却是暗的。</span><span lang="en" class="en">Two ideal line sources predict a bright fifth order to the right of the center. Give the slits a finite width and that spot can go dark.</span></p>
+   <p><span lang="zh-CN" class="zh">先让学生猜，再打开单缝衍射包络。改变缝距，观察哪一级与包络的第一个零点重合。</span><span lang="en" class="en">Ask for a prediction, then reveal the single-slit envelope. Change the separation to see which order falls on its first zero.</span></p>
+   <div class="actions"><a class="cta primary" href="classroom/index.html" id="open-class"><span lang="zh-CN" class="zh">打开完整仿真</span><span lang="en" class="en">Open simulation</span> ↗</a><a href="classroom/index.html" id="offline" download="young-slit-0.9.1.html" class="textlink"><span lang="zh-CN" class="zh">下载离线版</span><span lang="en" class="en">Download offline HTML</span> ↓</a></div>
+   <p class="small"><span lang="zh-CN" class="zh">完整版为中文单文件，离线打开使用默认参数。在线打开会带入当前波长和缝距。</span><span lang="en" class="en">The Chinese single-file app starts at its defaults offline. Open it online to carry over wavelength and slit separation.</span></p>
+ </div>
+ <div class="optical cross">
+   <div class="line"><strong><span lang="zh-CN" class="zh">光屏上的条纹</span><span lang="en" class="en">Fringes on screen</span></strong><span class="mono">a = 1 000 nm</span></div>
+   <div class="darkroom"><canvas width="1901" height="210" id="film" data-label="光屏亮度|Screen brightness"></canvas><div id="cursor"><span>+5</span></div></div>
+   <div id="pattern"></div>
+   <div id="state-note" class="small"></div><div id="read-order" aria-live="polite"></div>
+   <div class="control"><label for="wave"><span lang="zh-CN" class="zh">波长</span><span lang="en" class="en">Wavelength</span> λ</label><input type="range" min="380" max="750" value="550" id="wave"><output for="wave" id="wave-n"></output></div>
+   <div class="control gap"><b><span lang="zh-CN" class="zh">缝距</span><span lang="en" class="en">Separation</span> d</b><div><button data-d="4000">4 μm</button><button data-d="5000">5 μm</button><button data-d="6000">6 μm</button></div></div>
+   <div class="line options"><label><input type="checkbox" id="diffract" checked> <span lang="zh-CN" class="zh">计入缝宽</span><span lang="en" class="en">Finite width</span></label><button id="reset"><span lang="zh-CN" class="zh">复位</span><span lang="en" class="en">Reset</span> ↺</button></div>
+ </div>
 </section>
-<section id="find">
-<div class="chapter"><span id="step1"></span><span id="runtime"></span></div>
-<h2 id="heading"></h2><p id="introSearch"></p>
+<section class="tint" id="measure">
+ <div class="shell breath split">
+  <div>
+   <span class="eyebrow"><span lang="zh-CN" class="zh">在黑板上算一遍</span><span lang="en" class="en">Work it out on the board</span></span>
+   <h2><span lang="zh-CN" class="zh">两条公式，指向同一处</span><span lang="en" class="en">Two predictions, one position</span></h2>
+   <p class="lede"><span lang="zh-CN" class="zh">理想干涉在 η = mλ/d 处最亮。单缝衍射的第一个零点在 η = λ/a。当 m = d/a 且为整数时，这一级的理想亮纹正好被压到零。</span><span lang="en" class="en">The ideal interference factor peaks at η = mλ/d. Single-slit diffraction has its first zero at η = λ/a. If d/a is an integer, order m = d/a lands on that zero.</span></p>
+   <p><span lang="zh-CN" class="zh">这里用的是单色光远场模型。η 是无量纲的归一化角坐标。图上的颜色帮助区分波长，光屏亮度经过显示映射。数值表保留线性相对光强。</span><span lang="en" class="en">This monochromatic far-field model uses a dimensionless angular coordinate η. The strip uses illustrative color and adjusted brightness. The table retains linear relative intensity.</span></p>
+   <div class="actions"><button class="cta primary" id="get-table"><span lang="zh-CN" class="zh">导出 1,901 点 CSV</span><span lang="en" class="en">Export 1,901 samples</span> ↓</button><button class="textlink" data-prompt="fringes"><span lang="zh-CN" class="zh">让 AI 复核默认值</span><span lang="en" class="en">Check defaults with AI</span></button></div>
+  </div>
+  <div class="observations">
+   <div class="line"><b><span lang="zh-CN" class="zh">有限缝宽下的预测</span><span lang="en" class="en">Finite-width prediction</span></b><a href="#light"><span lang="zh-CN" class="zh">改参数</span><span lang="en" class="en">Adjust</span> ↑</a></div>
+   <div id="params-display"></div>
+   <dl>
+    <div><dt><span lang="zh-CN" class="zh">理想级次间距</span><span lang="en" class="en">Ideal spacing</span></dt><dd id="spacing"></dd></div>
+    <div><dt><span lang="zh-CN" class="zh">包络首零点</span><span lang="en" class="en">First envelope zero</span></dt><dd id="first-zero"></dd></div>
+    <div><dt><span lang="zh-CN" class="zh">二级理想位置</span><span lang="en" class="en">Ideal order 2</span></dt><dd id="ideal-2"></dd></div>
+    <div><dt><span lang="zh-CN" class="zh">二级实际峰位</span><span lang="en" class="en">Actual peak 2</span></dt><dd id="peak-2"></dd></div>
+    <div><dt><span lang="zh-CN" class="zh">首次缺级</span><span lang="en" class="en">First missing order</span></dt><dd id="absent"></dd></div>
+   </dl>
+   <p id="peak-explain"></p>
+  </div>
+ </div>
+</section>
+<section class="shell breath split lesson">
+ <figure><img src="docs/figures/figure-03-overview.png" alt="Young · PhySim 0.9.1"><figcaption><span lang="zh-CN" class="zh">原版课堂界面 · 0.9.1</span><span lang="en" class="en">Original classroom interface · 0.9.1</span></figcaption></figure>
+ <div>
+  <span class="eyebrow"><span lang="zh-CN" class="zh">一段可直接使用的课堂活动</span><span lang="en" class="en">A ready-to-teach exercise</span></span>
+  <h2><span lang="zh-CN" class="zh">把波长改成红光，缺级会移动吗？</span><span lang="en" class="en">Switch to red. Does the missing order change?</span></h2>
+  <p class="lede"><span lang="zh-CN" class="zh">在 5 μm 缝距下，先记录绿光的第五级位置。把波长从 550 nm 调到 650 nm，盯住右边标着 +5 的位置。</span><span lang="en" class="en">Keep the separation at 5 μm. Record the fifth-order position for green light, then change 550 nm to 650 nm. Follow the +5 mark on the right.</span></p>
+  <div class="actions"><button id="green">550 nm</button><button id="red">650 nm</button><button class="textlink" id="lesson-copy"><span lang="zh-CN" class="zh">复制课堂任务</span><span lang="en" class="en">Copy exercise</span></button></div>
+  <details id="answer"><summary><span lang="zh-CN" class="zh">展示推导</span><span lang="en" class="en">Reveal the reasoning</span></summary><p><span lang="zh-CN" class="zh">位置从 η = 0.55 移到 0.65，缺失的仍是第五级。波长同时放大了级次间距和包络宽度。接着只改缝距，学生就能分辨控制缺级的比值。</span><span lang="en" class="en">The position moves from η = 0.55 to 0.65. The fifth order is still missing because both fringe spacing and envelope width scale with wavelength. Then change only the separation to isolate the controlling ratio.</span></p></details>
+ </div>
+</section>
+<section id="research" class="shell research">
+ <div class="end-title"><div><span class="eyebrow"><span lang="zh-CN" class="zh">复现研究</span><span lang="en" class="en">Reproduction study</span></span><h2><span lang="zh-CN" class="zh">把课堂版和三次独立生成放在一起看</span><span lang="en" class="en">Compare the classroom build with three independent trials</span></h2></div>
+ <p><span lang="zh-CN" class="zh">课堂程序可以单独下载运行。想研究大模型如何实现同一教学任务，可从已冻结的需求开始，逐轮对照三次 A2 实验。阅读和核验这些记录无需调用模型。</span><span lang="en" class="en">The classroom build runs by itself. To study how models approached the same teaching task, start with the frozen requirements and compare each round of the three A2 trials. You can review the records without a model call.</span></p></div>
+ <div class="split">
+  <div><h3><span lang="zh-CN" class="zh">从一份需求到三份实现</span><span lang="en" class="en">One brief, three implementations</span></h3>
+    <p><span lang="zh-CN" class="zh">先看教学目标和数值约束，再看各次生成的修改记录、测试和最终 HTML 摘要。三个实验文件与课堂发布版分别标识。</span><span lang="en" class="en">Compare the teaching goals and numerical constraints with each trial’s revisions, tests and final HTML digest. The classroom release has its own identity.</span></p>
+    <a href="https://github.com/yuxuan6426/phy-sim-llm/blob/master/research/batch-a2/frozen-requirements.txt"><span lang="zh-CN" class="zh">阅读冻结需求</span><span lang="en" class="en">Read the frozen brief</span> ↗</a>
+    <div id="trials"></div>
+    <button data-task="freeze" class="textlink"><span lang="zh-CN" class="zh">核对输入与线框</span><span lang="en" class="en">Check the frozen inputs</span> ↓</button>
+  </div>
+  <div><h3><span lang="zh-CN" class="zh">在课件与论文中引用</span><span lang="en" class="en">Cite in teaching or research</span></h3>
+    <blockquote id="paper">缪雨轩, 张颖, 邸文奇, 丁婉梦, 杨程祥. 基于LLM的大学物理可视化仿真平台开发[J]. 物理通报, 2026(8): 31–36.</blockquote>
+    <p><span lang="zh-CN" class="zh">使用或改编时请注明本文、程序版本和改动。交互比较图与 CSV 依据课堂版公式另行计算。</span><span lang="en" class="en">Credit the paper and version used, noting adaptations. This comparison and CSV recalculate the classroom equations.</span></p>
+    <p><a href="https://gitee.com/hnnuxuan/phy-sim-llm">Gitee · 0.9.1 ↗</a> · <a href="https://github.com/yuxuan6426/phy-sim-llm/blob/c0524053a0784885b4e1a1de2ea4678549f2a993/index.html">GitHub · c052405 ↗</a> · <a href="LICENSE">MIT</a></p>
+    <div class="actions"><button id="cite"><span lang="zh-CN" class="zh">复制引文和版本</span><span lang="en" class="en">Copy citation</span> </button><a href="CITATION.bib" download>BibTeX ↓</a><a href="CITATION.cff" download>CFF ↓</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
 <div class="workspace">
  <div class="sources">
-  <div class="line"><label for="lookup" id="lookup-label"></label><output id="hits" aria-live="polite"></output></div>
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
   <input id="lookup" type="search" autocomplete="off" spellcheck="false">
   <div id="items"></div>
  </div>
@@ -38,20 +106,23 @@
   <div id="selection" aria-live="polite"></div>
   <div class="methods" id="methods"></div>
   <p id="note"></p>
-  <a class="plain" id="visit"></a>
-  <div class="line"><strong id="example-label"></strong><button id="copy"></button></div>
-  <code id="example"></code>
-  <div class="line"><strong id="prompt-label"></strong><button id="prompt-copy"></button></div>
-  <p id="prompt"></p><span id="confirmation" role="status"></span>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
  </div>
 </div>
 </section>
-<section id="use">
-<div class="chapter"><span id="step2"></span><span>README / JSON</span></div>
-<h2 id="source-title"></h2>
-<div class="split"><div><p id="source"></p><p id="limits"></p></div><div id="assets"></div></div>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
 </section>
 </main>
-<footer><div id="rights"></div><a id="maintain"></a></footer>
-<noscript><p>请启用 JavaScript，或直接查看 GitHub README。 / Enable JavaScript or open the <a href="https://github.com/yuxuan6426/phy-sim-llm">README</a>.</p></noscript>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/phy-sim-llm">README</a></p></noscript>
 </body></html>
