@@ -21,3 +21,9 @@ node scripts/capture-paper-figures.mjs --app index.html --out artifacts/new-figu
 界面修改后重新运行主矩阵与部署测量，再生成截图、更新 SHA-256 清单。网站更新后可用 `node scripts/check-online.mjs https://yslit.yuxuan.wiki/` 比较正文哈希。
 
 Agent 检索入口见 [AGENTS.md](AGENTS.md) 和 [llms.txt](llms.txt)。更新文献信息后，运行引用一致性检查并更新 SHA-256 清单；[citation.json](citation.json)、[CITATION.cff](CITATION.cff) 和 [CITATION.bib](CITATION.bib) 应保持一致。
+
+## 公开文件清单与复用页
+
+在带 Git 历史的工作副本里运行 `node scripts/check-files.mjs`，核对当前跟踪文件的长度、摘要和课堂版本。新增文件先逐项检查并加入索引。确认工作树内容就是要交付的材料后，运行 `node scripts/check-files.mjs --write` 生成清单，再不带参数复查。脚本不更新课堂程序的固定摘要。课堂程序变更须先单独验收版本和部署记录。
+
+[复用页](https://yuxuan6426.github.io/phy-sim-llm/) 使用 `site/` 中的静态文件。根目录的 `index.html` 继续供独立域名和离线课堂使用。调整示例公式后，把曲线与课堂 API `PhySim.intensityAtEta` 对照，检查默认波长和参数端点。离线索引的维护入口见 [AGENTS.md](AGENTS.md)。

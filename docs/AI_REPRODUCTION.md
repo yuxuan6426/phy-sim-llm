@@ -21,6 +21,8 @@ node scripts/reproduce.mjs --dry-run --out runs/my-first-run
 
 生成两张独立布局线框、冻结需求、配置模板及运行清单。默认模式也是 dry-run，可在不填写 Key 时查看流程。初始化和 dry-run 的模型调用数为 0。
 
+每次只能选择一种模式。重复参数、缺值、混用试运行与付费选项都会在读配置前停止。输出目录参数写成 `--out runs/my-first-run`，目录名与选项之间留一个空格。续跑时会比对冻结的需求文件、阶段及两张线框。若提示变化，保留旧记录并在新目录初始化。
+
 ## 第二步：填写本地配置
 
 将根目录 `.env.example` 复制为 `.env`，填写百炼 `DASHSCOPE_API_KEY` 和北京地域官方兼容接口 `DASHSCOPE_BASE_URL`。项目显式优先读取此文件。不要把 Key 发到提示词或提交到仓库。

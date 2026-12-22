@@ -1,0 +1,18 @@
+{
+  "repository": "yuxuan6426/phy-sim-llm",
+  "homepage": "https://yslit.yuxuan.wiki/",
+  "description": "杨氏双缝干涉单文件教学仿真与《基于LLM的大学物理可视化仿真平台开发》论文复现材料",
+  "topics": [
+    "interference",
+    "large-language-models",
+    "optics",
+    "physics-education",
+    "physics-simulation",
+    "reproducible-research",
+    "double-slit",
+    "diffraction",
+    "physics-lab",
+    "wave-optics",
+    "offline-first"
+  ]
+}

@@ -10,6 +10,32 @@
 
 ![仿真界面：左侧调整参数，右上观察条纹，右下读取光强](docs/figures/figure-03-overview.png)
 
+[English](README.en.md) · [交互指南](https://yuxuan6426.github.io/phy-sim-llm/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="杨氏双缝干涉 · 离线课堂 · Δη = λ / d = 0.11">
+</picture>
+
+## 从波长推算条纹间距
+
+波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。
+
+## 交给 AI 助手
+
+> 使用 https://github.com/yuxuan6426/phy-sim-llm 的本地副本。首次克隆可放到固定目录 `D:/Projects/phy-sim-llm` 或 `~/Projects/phy-sim-llm`。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `node scripts/reuse.mjs show fringes`。算出理想亮纹间隔，核对中央光强和二级实际峰位，标明单位。附上命令、源文件和行号，标明未核实项。保留研究原件，仅读取本地资料。引用论文和实际提交，不发起模型请求。
+
+本地检索仅需 Node.js 22+，无需联网。
+
+```sh
+node scripts/reuse.mjs list
+node scripts/reuse.mjs show fringes
+```
+
+Δη=0.11，I(0)=1。理想二级在 0.22，实际峰约在 0.21677。η 无量纲。 [查看源文件](https://github.com/yuxuan6426/phy-sim-llm/blob/master/index.html#L834)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
 ## ② 一分钟认识界面
 
 | 看哪里 | 怎样操作 | 观察什么 |

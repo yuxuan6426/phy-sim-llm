@@ -1,4 +1,5 @@
-import {mkdir,readFile,writeFile,access} from 'node:fs/promises';
+import {parseArgs} from 'node:util';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {hash,saveJson,makeWireframes} from './experiment-preflight.mjs';
@@ -10,24 +11,60 @@ import {Journal} from './experiment-journal.mjs';
 
 const repo=dirname(dirname(fileURLToPath(import.meta.url)));
 const args=process.argv.slice(2);
+// Decide whether this is a paid run before touching the output or loading profiles.
+const modes = ['init', 'check', 'dry-run', 'live', 'help'];
+try {
+  const options = Object.fromEntries([...modes, 'confirm-prices'].map(name => [name, {type:'boolean'}]));
+  options.out = options['budget-cny'] = {type:'string'};
+  const {values, tokens} = parseArgs({args, options, tokens:true});
+  if (tokens.some(t => t.kind !== 'option' || t.inlineValue) ||
+      new Set(tokens.map(t => t.name)).size !== tokens.length ||
+      modes.filter(name => values[name]).length > 1 ||
+      (values.out !== undefined && !values.out.trim()) ||
+      (values.live ? values['budget-cny'] !== '200' || !values['confirm-prices']
+                   : 'budget-cny' in values || values['confirm-prices'])) {
+    throw Error('ambiguous mode or payment flags');
+  }
+} catch {
+  console.error('Invalid options. Choose one mode. Use --help for the accepted arguments.');
+  process.exit(2);
+}
+const requirements = modelSpec + '\n' + extraSpec;
+const frozenText = requirements + '\n' + JSON.stringify(stages, null, 2);
 const value=flag=>{const i=args.indexOf(flag);return i<0?null:args[i+1];};
 const root=resolve(value('--out')??join(repo,'runs','run-'+new Date().toISOString().replace(/[:.]/g,'-')));
 process.chdir(repo);
 if(args.includes('--help')){
  console.log('node scripts/reproduce.mjs --init --out RUN\nnode scripts/reproduce.mjs --dry-run --out RUN\nnode scripts/reproduce.mjs --check --out RUN\nnode scripts/reproduce.mjs --live --budget-cny 200 --confirm-prices --out RUN');
 }else if(args.includes('--init')){
- try{await access(root);throw Error('Choose a new empty output directory');}catch(e){if(e.code!=='ENOENT')throw e;}
+ await mkdir(dirname(root), {recursive:true});
+ try { await mkdir(root); } catch (error) {
+   if (error.code === 'EEXIST') throw Error('Choose a new empty output directory');
+   throw error;
+ }
  await mkdir(join(root,'preflight','inputs'),{recursive:true});
  const images=await makeWireframes(join(root,'preflight','inputs'));
- const requirements=modelSpec+'\n'+extraSpec;
- await writeFile(join(root,'frozen-requirements.txt'),requirements+'\n'+JSON.stringify(stages,null,2));
+ await writeFile(join(root,'frozen-requirements.txt'),frozenText);
  await writeFile(join(root,'.env.example'),'DASHSCOPE_API_KEY=\nDASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1\n');
  await saveJson(join(root,'init.json'),{schemaVersion:1,models:primaryModels,budgetCny:200,requirementsSha256:hash(requirements),stagesSha256:hash(JSON.stringify(stages)),wireframes:await Promise.all(images.map(async p=>({file:p.split(/[\\/]/).at(-1),sha256:hash(await readFile(p))}))),createdAt:new Date().toISOString()});
  console.log(JSON.stringify({initialized:root,modelCalls:0}));
 }else{
  const initial=await maybeJson(join(root,'init.json'));if(!initial)throw Error('First use --init with a new --out directory');
- if(initial.requirementsSha256!==hash(modelSpec+'\n'+extraSpec)||initial.stagesSha256!==hash(JSON.stringify(stages)))throw Error('Frozen requirements changed; start a new run');
- for(const f of initial.wireframes)if(hash(await readFile(join(root,'preflight','inputs',f.file)))!==f.sha256)throw Error('Frozen wireframe changed');
+ const stored = await readFile(join(root, 'frozen-requirements.txt'), 'utf8');
+ if (initial.requirementsSha256 !== hash(requirements) ||
+     initial.stagesSha256 !== hash(JSON.stringify(stages)) || stored !== frozenText) {
+   throw Error('Frozen requirements changed; start a new run');
+ }
+ const frames = ['wireframe-1.png', 'wireframe-2.png'];
+ if (!Array.isArray(initial.wireframes) || initial.wireframes.length !== frames.length) {
+   throw Error('Frozen wireframe manifest changed');
+ }
+ for (const [i, file] of frames.entries()) {
+   const record = initial.wireframes[i];
+   if (record?.file !== file || record.sha256 !== hash(await readFile(join(root, 'preflight', 'inputs', file)))) {
+     throw Error('Frozen wireframe changed');
+   }
+ }
  const profiles=await loadPaperModelProfiles({route:'bailian',preferLocalEnv:true,modelIds:primaryModels});
  const report={mode:args.includes('--live')?'live':args.includes('--check')?'check':'dry-run',out:root,models:Object.fromEntries(Object.entries(profiles).map(([k,v])=>[k,publicPaperModelProfile(v)])),repetitions:3,stages:8,repairsPerStage:2,budgetCny:200,modelCalls:0};
  if(!args.includes('--live')){await saveJson(join(root,'dry-run.json'),report);console.log(JSON.stringify(report));}

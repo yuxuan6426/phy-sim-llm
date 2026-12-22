@@ -36,3 +36,19 @@ Young double-slit interference; single-slit diffraction; normalized intensity; p
 ## 证据定位
 
 以实际程序、独立验证、图件清单和对应实验记录支持结论。当前 Qwen 复现与论文写作时的模型分别说明；课堂场景、工程验收和教学效果研究的含义见 docs/EXPERIMENTS.md。
+
+## 离线检索 / Offline retrieval
+
+> Start with a wavelength of 550 nm and slits 5,000 nm apart. Compare the ideal order spacing with the peaks under a diffraction envelope.
+
+- [Repository](https://github.com/yuxuan6426/phy-sim-llm)
+- [中英文任务指南](https://yuxuan6426.github.io/phy-sim-llm/)
+- [English guide](https://yuxuan6426.github.io/phy-sim-llm/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/phy-sim-llm/master/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/phy-sim-llm/agent.json)
+- [Extended context](https://yuxuan6426.github.io/phy-sim-llm/llms-full.txt)
+
+波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。
+
+Node.js 22+ · node scripts/reuse.mjs list · node scripts/reuse.mjs show fringes
+保留研究原件，仅读取本地资料。引用论文和实际提交，不发起模型请求。 Keep original records intact. Work offline, cite the paper and the actual commit, and leave model calls disabled.
