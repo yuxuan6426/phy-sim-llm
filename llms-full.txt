@@ -1,0 +1,56 @@
+# phy-sim-llm
+
+> Start with a wavelength of 550 nm and slits 5,000 nm apart. Compare the ideal order spacing with the peaks under a diffraction envelope.
+
+- [Repository](https://github.com/yuxuan6426/phy-sim-llm)
+- [中英文任务指南](https://yuxuan6426.github.io/phy-sim-llm/)
+- [English guide](https://yuxuan6426.github.io/phy-sim-llm/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/phy-sim-llm/master/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/phy-sim-llm/agent.json)
+- [Extended context](https://yuxuan6426.github.io/phy-sim-llm/llms-full.txt)
+
+波长 550 nm，双缝中心相距 5 000 nm。先算出相邻理想亮纹的间隔，再用衍射包络解释真实峰位的偏移。
+
+Node.js 22+ · node scripts/reuse.mjs list · node scripts/reuse.mjs show fringes
+保留研究原件，仅读取本地资料。引用论文和实际提交，不发起模型请求。 Keep original records intact. Work offline, cite the paper and the actual commit, and leave model calls disabled.
+
+## fringes · 复算双缝光强与缝距 / Compute spacing and intensity
+
+[index.html](https://github.com/yuxuan6426/phy-sim-llm/blob/master/index.html#L834)
+node scripts/reuse.mjs show fringes
+双缝的余弦平方项乘以单缝的 sinc 平方包络。取 λ=550 nm，a=1 000 nm，d=5 000 nm。 The interference term cos² is modulated by a sinc² envelope. Set λ=550 nm, a=1,000 nm and d=5,000 nm.
+Δη=0.11，I(0)=1。理想二级在 0.22，实际峰约在 0.21677。η 无量纲。 Δη=0.11, I(0)=1. The ideal second order is 0.22. The actual peak is near 0.21677. η is dimensionless.
+
+## zoom · 分开显示缩放与角坐标 / Separate zoom from angle
+
+[index.html](https://github.com/yuxuan6426/phy-sim-llm/blob/master/index.html#L843)
+node scripts/reuse.mjs show zoom
+像素偏移除以 4Dsim·Z 得到 η。保持入射光、缝宽与缝距不变。 Divide pixel offset by 4Dsim·Z to recover η. Hold wavelength and slit geometry fixed.
+一级理想位置从中心外 22 px 移至 44 px，η 仍为 0.11。 The first ideal order moves from 22 px to 44 px from center. η remains 0.11.
+
+## freeze · 检查冻结需求与线框 / Check frozen inputs
+
+[scripts/reproduce.mjs](https://github.com/yuxuan6426/phy-sim-llm/blob/master/scripts/reproduce.mjs#L53)
+node scripts/reuse.mjs show freeze
+续跑前逐字核对需求、阶段与两张线框。工具测试用隔离目录，不需要模型账号。 Before resuming, compare the specification, stages and both wireframes. Tests use isolated directories and need no model account.
+在已配置固定 Chromium 的环境运行 npm run test:tools，冻结文件不一致时应拒绝续跑。 With fixed Chromium configured, run npm run test:tools. A changed input must stop the replay.
+
+## trials · 辨别三次实验与课堂文件 / Identify the three trials
+
+[research/README.md](https://github.com/yuxuan6426/phy-sim-llm/blob/master/research/README.md#L3)
+node scripts/reuse.mjs show trials
+独立实验的记录在 research/batch-a2，课堂文件在根目录。 Trial records live in research/batch-a2. The classroom program lives at the root.
+返回准确路径和试次编号。课堂文件应单列。 Report the path and trial number. Identify the classroom file separately.
+
+## cite · 核对论文与软件引用 / Verify the citation
+
+[CITATION.cff](https://github.com/yuxuan6426/phy-sim-llm/blob/master/CITATION.cff#L11)
+node scripts/reuse.mjs show cite
+核对作者顺序、卷期、页码与仓库来源。 Check author order, issue, page range and source.
+输出 passed，核对 5 位作者、期号、页码和引用提醒。 Expect passed for the five authors, issue, page range and citation notice.
+
+课堂程序在根目录 index.html，保留 0.9.1 版。research/batch-a2 保存三次独立重建记录，引用时请同时注明程序来源与实际提交。 The root index.html is the 0.9.1 classroom program. research/batch-a2 records three independent trials. Identify the program and exact commit you used.
+
+采用单色远场模型，η 是归一化角坐标。缩放只影响像素映射。完整复现实验需要另行配置模型并核对费用。 The model assumes monochromatic light in the far field. η is an angular coordinate. Zoom changes only the pixel mapping. Full model trials require separate setup and pricing checks.
+
+软件按 MIT 许可提供。用于课件、论文或报告时请引用缪雨轩等《基于LLM的大学物理可视化仿真平台开发》，《物理通报》2026(8)，31–36 页，并注明实际程序版本。 MIT software. Cite Miao et al., 基于LLM的大学物理可视化仿真平台开发, 物理通报 2026(8), pp. 31–36, and the version used.
